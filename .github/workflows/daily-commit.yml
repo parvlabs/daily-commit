@@ -1,0 +1,29 @@
+name: Daily commit
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append today's entry and commit
+        run: |
+          DATE=$(TZ=Asia/Kolkata date +%F)
+          if grep -qx "$DATE" activity.log; then
+            echo "Entry for $DATE already exists, nothing to do."
+            exit 0
+          fi
+          echo "$DATE" >> activity.log
+          git config user.name "parv labs"
+          git config user.email "257706642+parvlabs@users.noreply.github.com"
+          git add activity.log
+          git commit -m "chore: daily log $DATE"
+          git push

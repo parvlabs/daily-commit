@@ -1,0 +1,43 @@
+"""Compute total logged days and current streak from activity.log."""
+
+from datetime import date, timedelta
+from pathlib import Path
+
+
+def load_dates(log_path: Path) -> list[date]:
+    """Read unique sorted dates from activity.log."""
+    if not log_path.exists():
+        return []
+    dates: set[date] = set()
+    for raw_line in log_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        dates.add(date.fromisoformat(line))
+    return sorted(dates)
+
+
+def current_streak(dates: list[date]) -> int:
+    """Return the consecutive day streak ending at the latest logged date."""
+    if not dates:
+        return 0
+    streak = 1
+    for i in range(len(dates) - 1, 0, -1):
+        if dates[i] - dates[i - 1] == timedelta(days=1):
+            streak += 1
+        else:
+            break
+    return streak
+
+
+def main() -> None:
+    log_path = Path(__file__).resolve().parent.parent / "activity.log"
+    dates = load_dates(log_path)
+    print(f"Total logged days: {len(dates)}")
+    if dates:
+        print(f"Latest entry:      {dates[-1].isoformat()}")
+        print(f"Current streak:    {current_streak(dates)} day(s)")
+
+
+if __name__ == "__main__":
+    main()

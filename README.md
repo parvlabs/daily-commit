@@ -16,3 +16,15 @@ Run the stats script to check total logged days and current streak:
 ```bash
 python scripts/stats.py
 ```
+
+Log today's date automatically:
+
+```bash
+python scripts/log_today.py
+```
+
+Run tests:
+
+```bash
+python -m unittest discover -s tests
+```

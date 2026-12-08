@@ -30,6 +30,21 @@ def current_streak(dates: list[date]) -> int:
     return streak
 
 
+def longest_streak(dates: list[date]) -> int:
+    """Return the longest consecutive day streak across all logged dates."""
+    if not dates:
+        return 0
+    best = 1
+    run = 1
+    for i in range(1, len(dates)):
+        if dates[i] - dates[i - 1] == timedelta(days=1):
+            run += 1
+            best = max(best, run)
+        else:
+            run = 1
+    return best
+
+
 def main() -> None:
     log_path = Path(__file__).resolve().parent.parent / "activity.log"
     dates = load_dates(log_path)
@@ -37,6 +52,7 @@ def main() -> None:
     if dates:
         print(f"Latest entry:      {dates[-1].isoformat()}")
         print(f"Current streak:    {current_streak(dates)} day(s)")
+        print(f"Longest streak:    {longest_streak(dates)} day(s)")
 
 
 if __name__ == "__main__":

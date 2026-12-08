@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.stats import current_streak, load_dates
+from scripts.stats import current_streak, load_dates, longest_streak
 
 
 class TestStats(unittest.TestCase):
@@ -19,6 +19,19 @@ class TestStats(unittest.TestCase):
     def test_current_streak_with_gap(self) -> None:
         dates = [date(2026, 12, 1), date(2026, 12, 6), date(2026, 12, 7)]
         self.assertEqual(current_streak(dates), 2)
+
+    def test_longest_streak_empty(self) -> None:
+        self.assertEqual(longest_streak([]), 0)
+
+    def test_longest_streak_with_multiple_runs(self) -> None:
+        dates = [
+            date(2026, 12, 1),
+            date(2026, 12, 2),
+            date(2026, 12, 3),
+            date(2026, 12, 6),
+            date(2026, 12, 7),
+        ]
+        self.assertEqual(longest_streak(dates), 3)
 
     def test_load_dates_deduplicates_and_sorts(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08
+
+- Logged `2026-12-08` in `activity.log` and added `notes/2026-12-08.md`.
+- Added `longest_streak()` to `scripts/stats.py`.
+- Added `scripts/weekly_summary.py` and `scripts/new_note.py`.
+- Added unit tests for `log_today.py`, `weekly_summary.py`, `new_note.py`, and `longest_streak()`.
+- Added GitHub Actions workflow `.github/workflows/tests.yml`.
+
 ## 2026-12-07
 
 - Logged daily entry in `activity.log`.

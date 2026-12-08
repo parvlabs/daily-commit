@@ -23,8 +23,15 @@ Log today's date automatically:
 python scripts/log_today.py
 ```
 
+Check 7-day activity summary or create today's note:
+
+```bash
+python -m scripts.weekly_summary
+python scripts/new_note.py
+```
+
 Run tests:
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests -v
 ```

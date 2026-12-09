@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09
+
+- Logged `2026-12-09` in `activity.log` and added `notes/2026-12-09.md`.
+- Added package markers (`scripts/__init__.py`, `tests/__init__.py`).
+- Added `scripts/monthly_summary.py`, `scripts/export_json.py`, `scripts/check_log.py`, and `scripts/streak_badge.py`.
+- Added unit tests for all new scripts and log validation in CI.
+
 ## 2026-12-08
 
 - Logged `2026-12-08` in `activity.log` and added `notes/2026-12-08.md`.

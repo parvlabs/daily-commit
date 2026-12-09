@@ -23,10 +23,14 @@ Log today's date automatically:
 python scripts/log_today.py
 ```
 
-Check 7-day activity summary or create today's note:
+Check 7-day / monthly summaries, export JSON, validate log, or create today's note:
 
 ```bash
 python -m scripts.weekly_summary
+python -m scripts.monthly_summary
+python -m scripts.export_json
+python -m scripts.check_log
+python -m scripts.streak_badge
 python scripts/new_note.py
 ```
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.stats import current_streak, load_dates, longest_streak
+from scripts.stats import current_streak, load_dates, longest_streak, span_days
 
 
 class TestStats(unittest.TestCase):
@@ -38,6 +38,10 @@ class TestStats(unittest.TestCase):
             log_file = Path(tmpdir) / "activity.log"
             log_file.write_text("2026-12-07\n\n2026-12-05\n2026-12-07\n", encoding="utf-8")
             self.assertEqual(load_dates(log_file), [date(2026, 12, 5), date(2026, 12, 7)])
+
+    def test_span_days(self) -> None:
+        self.assertEqual(span_days([]), 0)
+        self.assertEqual(span_days([date(2026, 12, 5), date(2026, 12, 10)]), 6)
 
 
 if __name__ == "__main__":

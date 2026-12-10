@@ -45,12 +45,21 @@ def longest_streak(dates: list[date]) -> int:
     return best
 
 
+def span_days(dates: list[date]) -> int:
+    """Return inclusive number of days from first to latest logged date."""
+    if not dates:
+        return 0
+    return (dates[-1] - dates[0]).days + 1
+
+
 def main() -> None:
     log_path = Path(__file__).resolve().parent.parent / "activity.log"
     dates = load_dates(log_path)
     print(f"Total logged days: {len(dates)}")
     if dates:
+        print(f"First entry:       {dates[0].isoformat()}")
         print(f"Latest entry:      {dates[-1].isoformat()}")
+        print(f"Span:              {span_days(dates)} day(s)")
         print(f"Current streak:    {current_streak(dates)} day(s)")
         print(f"Longest streak:    {longest_streak(dates)} day(s)")
 

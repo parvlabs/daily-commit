@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10
+
+- Logged `2026-12-10` in `activity.log` and added `notes/2026-12-10.md`.
+- Added `scripts/gap_finder.py`, `scripts/calendar_view.py`, `scripts/export_csv.py`, `scripts/weekday_stats.py`, and `scripts/notes_index.py` with unit tests.
+- Added `span_days()` to `scripts/stats.py` and `pyproject.toml` metadata.
+
 ## 2026-12-09
 
 - Logged `2026-12-09` in `activity.log` and added `notes/2026-12-09.md`.

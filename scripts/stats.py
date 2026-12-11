@@ -52,6 +52,14 @@ def span_days(dates: list[date]) -> int:
     return (dates[-1] - dates[0]).days + 1
 
 
+def completion_rate(dates: list[date]) -> float:
+    """Return percentage (0.0-100.0) of logged days over the total span."""
+    total_span = span_days(dates)
+    if total_span == 0:
+        return 0.0
+    return round((len(dates) / total_span) * 100.0, 2)
+
+
 def main() -> None:
     log_path = Path(__file__).resolve().parent.parent / "activity.log"
     dates = load_dates(log_path)
@@ -60,6 +68,7 @@ def main() -> None:
         print(f"First entry:       {dates[0].isoformat()}")
         print(f"Latest entry:      {dates[-1].isoformat()}")
         print(f"Span:              {span_days(dates)} day(s)")
+        print(f"Completion rate:   {completion_rate(dates):.2f}%")
         print(f"Current streak:    {current_streak(dates)} day(s)")
         print(f"Longest streak:    {longest_streak(dates)} day(s)")
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.stats import current_streak, load_dates, longest_streak, span_days
+from scripts.stats import completion_rate, current_streak, load_dates, longest_streak, span_days
 
 
 class TestStats(unittest.TestCase):
@@ -42,6 +42,11 @@ class TestStats(unittest.TestCase):
     def test_span_days(self) -> None:
         self.assertEqual(span_days([]), 0)
         self.assertEqual(span_days([date(2026, 12, 5), date(2026, 12, 10)]), 6)
+
+    def test_completion_rate(self) -> None:
+        self.assertEqual(completion_rate([]), 0.0)
+        self.assertEqual(completion_rate([date(2026, 12, 5), date(2026, 12, 6)]), 100.0)
+        self.assertEqual(completion_rate([date(2026, 12, 5), date(2026, 12, 8)]), 50.0)
 
 
 if __name__ == "__main__":

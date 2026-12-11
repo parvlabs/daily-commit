@@ -26,6 +26,11 @@ python scripts/log_today.py
 Check summaries, export data, validate log, or manage notes:
 
 ```bash
+python -m scripts.cli --help
+python -m scripts.cli stats
+python -m scripts.cli milestones
+python -m scripts.cli markdown
+python -m scripts.search_notes <query>
 python -m scripts.weekly_summary
 python -m scripts.monthly_summary
 python -m scripts.weekday_stats

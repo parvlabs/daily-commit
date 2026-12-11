@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11
+
+- Added `notes/2026-12-11.md` and `completion_rate()` in `scripts/stats.py`.
+- Added `scripts/streak_milestones.py`, `scripts/export_markdown.py`, `scripts/search_notes.py`, and `scripts/cli.py` with unit tests.
+- Added MIT `LICENSE` and updated `README.md` with CLI usage.
+
 ## 2026-12-10
 
 - Logged `2026-12-10` in `activity.log` and added `notes/2026-12-10.md`.

@@ -20,7 +20,19 @@ class TestCli(unittest.TestCase):
         self.assertEqual(main(["does-not-exist"]), 1)
 
     def test_expected_commands_registered(self) -> None:
-        for name in ("stats", "weekly", "monthly", "check", "milestones", "markdown"):
+        for name in (
+            "stats",
+            "weekly",
+            "monthly",
+            "yearly",
+            "recent",
+            "history",
+            "repair",
+            "ics",
+            "check",
+            "milestones",
+            "markdown",
+        ):
             self.assertIn(name, COMMANDS)
 
 

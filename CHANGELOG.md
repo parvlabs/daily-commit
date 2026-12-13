@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13
+
+- Added `notes/2026-12-13.md` for daily notes.
+- Added `scripts/streak_history.py`, `scripts/recent_days.py`, `scripts/export_ics.py`, `scripts/yearly_summary.py`, and `scripts/repair_log.py` with unit tests.
+- Registered `history`, `recent`, `ics`, `yearly`, and `repair` in `scripts/cli.py`.
+
 ## 2026-12-11
 
 - Added `notes/2026-12-11.md` and `completion_rate()` in `scripts/stats.py`.

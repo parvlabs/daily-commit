@@ -29,6 +29,11 @@ Check summaries, export data, validate log, or manage notes:
 python -m scripts.cli --help
 python -m scripts.cli stats
 python -m scripts.cli milestones
+python -m scripts.cli history
+python -m scripts.cli recent
+python -m scripts.cli yearly
+python -m scripts.cli ics
+python -m scripts.cli repair
 python -m scripts.cli markdown
 python -m scripts.search_notes <query>
 python -m scripts.weekly_summary
